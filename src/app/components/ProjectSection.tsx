@@ -12,6 +12,7 @@ type Project = {
   repo?: string;
   tags: string[];
 };
+
 const projects: Project[] = [
   {
     title: "Inspage (SaaS Platform)",
@@ -21,25 +22,22 @@ const projects: Project[] = [
     tags: ["Next.js 16", "Redis", "Prisma", "PostgreSQL"],
   },
   {
-    title: "QR Ordering & POS",
-    desc: "An end-to-end digital solution designed to streamline restaurant operations. Built with a Monorepo architecture, it empowers customers to order directly from their tables, synchronizes orders to the kitchen instantly, and simplifies transaction management and shift tracking for cashiers. Eliminates manual errors and accelerates service speed.",
+    title: "QR Ordering & POS (Next.js)",
+    desc: "An end-to-end digital solution designed to streamline restaurant operations. Built with a Monorepo architecture, it empowers customers to order directly from their tables, synchronizes orders to the kitchen instantly, and simplifies transaction management.",
     repo: "https://github.com/RIZKI-KUDENG/QR-ordering-POS",
     tags: [
       "Next.js 16",
       "Zustand",
       "Tailwind",
-      "Monorepo",
-      "Prisma",
-      "PostgreSQL",
-      "Shadcn/UI",
       "Socket.io",
+      "Prisma",
     ],
   },
   {
-    title: "Movie App BE",
-    desc: "Robust Backend for Movie App built with Node.js, Express.js, and MySQL. Features authentication via JWT and complex queries using Sequelize ORM.",
-    repo: "https://github.com/RIZKI-KUDENG/movie-app-advbe",
-    tags: ["Express.js", "MySQL", "Sequelize"],
+    title: "QR Cloud POS (Laravel SaaS)",
+    desc: "A scalable Multi-tenant SaaS POS system for restaurant chains. Features include a self-ordering QR menu, real-time Kitchen Display System (KDS), and a robust Owner Admin Panel built with FilamentPHP.",
+    repo: "https://github.com/rizki-kudeng/qr-pos-laravel",
+    tags: ["Laravel 11", "FilamentPHP", "Livewire", "Alpine.js", "MySQL"],
   },
   {
     title: "Job Finder",
@@ -58,25 +56,22 @@ const projectId: Project[] = [
     tags: ["Next.js 16", "Redis", "Prisma", "PostgreSQL"],
   },
   {
-    title: "QR Ordering & POS",
-    desc: "Solusi digital end-to-end untuk efisiensi operasional restoran. Dibangun dengan arsitektur Monorepo, aplikasi ini memungkinkan pelanggan memesan langsung dari meja, menyinkronkan pesanan ke dapur secara instan, dan memudahkan kasir dalam manajemen transaksi serta pelacakan shift. Mengeliminasi kesalahan manual dan mempercepat layanan.",
+    title: "QR Ordering & POS (Next.js)",
+    desc: "Solusi digital end-to-end untuk efisiensi operasional restoran. Dibangun dengan arsitektur Monorepo, aplikasi ini memungkinkan pelanggan memesan langsung dari meja dan menyinkronkan pesanan ke dapur secara instan.",
     repo: "https://github.com/RIZKI-KUDENG/QR-ordering-POS",
     tags: [
       "Next.js 16",
       "Zustand",
       "Tailwind",
-      "Monorepo",
-      "Prisma",
-      "PostgreSQL",
-      "Shadcn/UI",
       "Socket.io",
+      "Prisma",
     ],
   },
   {
-    title: "Aplikasi Film BE",
-    desc: "Backend yang kuat untuk Aplikasi Film, dibangun dengan Node.js & Express. Menggunakan JWT untuk keamanan dan Sequelize ORM untuk manajemen database.",
-    repo: "https://github.com/RIZKI-KUDENG/movie-app-advbe",
-    tags: ["Express.js", "MySQL", "Sequelize"],
+    title: "QR Cloud POS (Laravel SaaS)",
+    desc: "Sistem POS SaaS Multi-tenant yang skalabel untuk jaringan restoran. Memiliki fitur menu QR self-ordering, Kitchen Display System (KDS) real-time, dan Panel Admin Pemilik yang canggih berbasis FilamentPHP.",
+    repo: "https://github.com/rizki-kudeng/qr-pos-laravel",
+    tags: ["Laravel 11", "FilamentPHP", "Livewire", "Alpine.js", "MySQL"],
   },
   {
     title: "Pencari Pekerjaan",
