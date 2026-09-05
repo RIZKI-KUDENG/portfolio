@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import EngineeringSnapshot from "./components/EngineeringSnapshot";
@@ -17,6 +18,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* Brutalist Progress Bar Preloader */}
+      <Preloader />
+
       {/* Navigation */}
       <Navbar bahasa={bahasa} setBahasa={setBahasa} />
 

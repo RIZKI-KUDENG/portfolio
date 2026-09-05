@@ -67,8 +67,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                if (sessionStorage.getItem('rizki_portfolio_visited')) {
+                  document.documentElement.classList.add('portfolio-visited');
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-[#f4f0ea] text-black min-h-screen selection:bg-yellow-300 selection:text-black overflow-x-hidden`}
       >
         <div className="fixed inset-0 pointer-events-none z-0 neo-grid-pattern opacity-40" />

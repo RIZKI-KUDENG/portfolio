@@ -3,6 +3,7 @@
 import { experiencesData } from "../data/experience";
 import { contentData } from "../data/translations";
 import { Briefcase, Building2, MapPin } from "lucide-react";
+import ScrollReveal, { StaggerContainer, StaggerItem } from "./ScrollReveal";
 
 interface ExperienceSectionProps {
   bahasa: boolean;
@@ -17,30 +18,34 @@ export default function ExperienceSection({ bahasa }: ExperienceSectionProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sky-300 border-2 border-black font-mono font-black text-xs uppercase mb-3 shadow-[2px_2px_0px_0px_#000]">
-            <Briefcase className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>{t.eyebrow}</span>
-          </div>
+          <ScrollReveal variant="sticker" className="inline-block mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sky-300 border-2 border-black font-mono font-black text-xs uppercase shadow-[2px_2px_0px_0px_#000]">
+              <Briefcase className="w-3.5 h-3.5 stroke-[2.5]" />
+              <span>{t.eyebrow}</span>
+            </div>
+          </ScrollReveal>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight mb-4">
-            {t.title}
-          </h2>
-          <p className="text-neutral-700 text-base sm:text-lg max-w-2xl leading-relaxed font-medium">
-            {t.subtitle}
-          </p>
+          <ScrollReveal variant="up" delay={0.05}>
+            <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight mb-4">
+              {t.title}
+            </h2>
+            <p className="text-neutral-700 text-base sm:text-lg max-w-2xl leading-relaxed font-medium">
+              {t.subtitle}
+            </p>
+          </ScrollReveal>
         </div>
 
         {/* Experience Timeline Cards */}
-        <div className="space-y-8 md:space-y-10">
-          {experiencesData.map((item) => (
-            <article
-              key={item.id}
-              className={`rounded-2xl border-3 border-black shadow-[6px_6px_0px_0px_#000] p-6 sm:p-8 md:p-10 transition-all ${
-                item.current
-                  ? "bg-[#fffdf8] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[4px_4px_0px_0px_#000]"
-                  : "bg-[#fbf9f5] opacity-95"
-              }`}
-            >
+        <StaggerContainer className="space-y-8 md:space-y-10" staggerDelay={0.12}>
+          {experiencesData.map((item, idx) => (
+            <StaggerItem key={item.id} variant={idx % 2 === 0 ? "left" : "right"}>
+              <article
+                className={`rounded-2xl border-3 border-black shadow-[6px_6px_0px_0px_#000] p-6 sm:p-8 md:p-10 transition-all ${
+                  item.current
+                    ? "bg-[#fffdf8] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[4px_4px_0px_0px_#000]"
+                    : "bg-[#fbf9f5] opacity-95"
+                }`}
+              >
               {/* Card Header Strip */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -115,8 +120,9 @@ export default function ExperienceSection({ bahasa }: ExperienceSectionProps) {
                 ))}
               </div>
             </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

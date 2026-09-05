@@ -4,6 +4,7 @@ import { useState } from "react";
 import { contentData } from "../data/translations";
 import { socialLinks } from "../data/socials";
 import { Mail, Copy, Check, ArrowUpRight, MessageSquareCode } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 interface ContactSectionProps {
   bahasa: boolean;
@@ -22,13 +23,16 @@ export default function ContactSection({ bahasa }: ContactSectionProps) {
   return (
     <section id="contact" className="py-20 md:py-28 border-b-2 border-black bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        {/* Main Neo Brutalist Billboard Box */}
-        <div className="rounded-3xl border-4 border-black bg-yellow-300 p-8 sm:p-14 text-center shadow-[10px_10px_0px_0px_#000]">
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-black bg-white text-black text-xs font-mono font-black mb-6 shadow-[2px_2px_0px_0px_#000] -rotate-1">
-            <MessageSquareCode className="w-4 h-4 stroke-[2.5]" />
-            <span>{t.eyebrow}</span>
-          </div>
+        {/* Main Neo Brutalist Billboard Box (Stamp Reveal) */}
+        <ScrollReveal variant="stamp">
+          <div className="rounded-3xl border-4 border-black bg-yellow-300 p-8 sm:p-14 text-center shadow-[10px_10px_0px_0px_#000]">
+            {/* Eyebrow Sticker */}
+            <ScrollReveal variant="sticker" className="inline-block mb-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-black bg-white text-black text-xs font-mono font-black shadow-[2px_2px_0px_0px_#000]">
+                <MessageSquareCode className="w-4 h-4 stroke-[2.5]" />
+                <span>{t.eyebrow}</span>
+              </div>
+            </ScrollReveal>
 
           {/* Title & Description */}
           <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight mb-5 leading-tight">
@@ -94,6 +98,7 @@ export default function ContactSection({ bahasa }: ContactSectionProps) {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

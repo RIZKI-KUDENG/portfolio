@@ -72,3 +72,8 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #333333;
 }
+
+/* Hide preloader immediately on subsequent page loads within session */
+html.portfolio-visited #global-preloader {
+  display: none !important;
+}

@@ -17,6 +17,7 @@ import {
   Sparkles,
   Calendar,
 } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 interface NowSectionProps {
   bahasa: boolean;
@@ -41,22 +42,27 @@ export default function NowSection({ bahasa }: NowSectionProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="mb-10 md:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-300 border-2 border-black font-mono font-black text-xs uppercase mb-3 shadow-[2px_2px_0px_0px_#000]">
-            <Activity className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>{t.eyebrow}</span>
-          </div>
+          <ScrollReveal variant="sticker" className="inline-block mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-300 border-2 border-black font-mono font-black text-xs uppercase shadow-[2px_2px_0px_0px_#000]">
+              <Activity className="w-3.5 h-3.5 stroke-[2.5]" />
+              <span>{t.eyebrow}</span>
+            </div>
+          </ScrollReveal>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight mb-4">
-            {t.title}
-          </h2>
-          <p className="text-neutral-700 text-base sm:text-lg max-w-2xl leading-relaxed font-medium">
-            {t.subtitle}
-          </p>
+          <ScrollReveal variant="up" delay={0.05}>
+            <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight mb-4">
+              {t.title}
+            </h2>
+            <p className="text-neutral-700 text-base sm:text-lg max-w-2xl leading-relaxed font-medium">
+              {t.subtitle}
+            </p>
+          </ScrollReveal>
         </div>
 
-        {/* Editorial Showcase Container */}
-        <div className="rounded-2xl bg-white border-3 border-black shadow-[6px_6px_0px_0px_#000] p-6 sm:p-10 flex flex-col gap-8">
-          {/* Top Metadata Strip */}
+        {/* Editorial Showcase Container (Weighty Stamp Reveal) */}
+        <ScrollReveal variant="stamp" delay={0.1}>
+          <div className="rounded-2xl bg-white border-3 border-black shadow-[6px_6px_0px_0px_#000] p-6 sm:p-10 flex flex-col gap-8">
+            {/* Top Metadata Strip */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b-2 border-black border-dashed">
             <div className="flex flex-wrap items-center gap-3">
               {/* Active Pulse Indicator */}
@@ -248,6 +254,7 @@ export default function NowSection({ bahasa }: NowSectionProps) {
             )}
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );
