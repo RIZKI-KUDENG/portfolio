@@ -13,51 +13,51 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-
+  metadataBase: new URL("https://portfolio-rizki-kudeng.vercel.app"),
   title: {
     template: "%s | Rizki Kudeng",
-    default: "Rizki Kudeng | Full Stack Developer", 
+    default: "Rizki Kudeng — Full Stack Developer",
   },
-  description: "Portofolio Rizki Kudeng, seorang Full Stack Developer yang ahli dalam membangun aplikasi web modern menggunakan Next.js, React, dan Node.js.",
-  
-
-  keywords: ["Rizki Kudeng", "Full Stack Developer", "Portfolio", "Next.js Developer", "Web Developer Indonesia", "React Developer"],
-  
-
+  description:
+    "Portfolio of Rizki Kudeng, a Full Stack Developer specializing in reliable web applications, SaaS platforms, and real-time business systems.",
+  keywords: [
+    "Rizki Kudeng",
+    "Full Stack Developer",
+    "Software Engineer",
+    "Next.js Developer",
+    "React Developer",
+    "Laravel Developer",
+    "Indonesia Web Developer",
+  ],
   authors: [{ name: "Rizki Kudeng", url: "https://github.com/RIZKI-KUDENG" }],
   creator: "Rizki Kudeng",
-
   openGraph: {
-    title: "Rizki Kudeng | Full Stack Developer",
-    description: "Lihat proyek dan pengalaman coding saya. Spesialisasi di ekosistem JavaScript (Next.js, Node.js).",
-    url: "https://portfolio-rizki-kudeng.vercel.app/", 
+    title: "Rizki Kudeng — Full Stack Developer",
+    description:
+      "Production software systems, SaaS architectures, and engineering case studies.",
+    url: "https://portfolio-rizki-kudeng.vercel.app/",
     siteName: "Rizki Kudeng Portfolio",
     images: [
       {
-        url: "/og-image.png", 
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Rizki Kudeng Portfolio",
       },
     ],
-    locale: "id_ID",
+    locale: "en_US",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Rizki Kudeng | Full Stack Developer",
-    description: "Portofolio Full Stack Developer. Membangun solusi web yang skalabel dan performa tinggi.",
-    images: ["/og-image.png"], 
+    title: "Rizki Kudeng — Full Stack Developer",
+    description:
+      "Production software systems, SaaS architectures, and engineering case studies.",
+    images: ["/og-image.png"],
   },
-
   icons: {
-    icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: [
-       { url: '/icon.svg' }, 
-    ]
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg" }],
   },
 };
 
@@ -67,14 +67,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased overflow-x-hidden text-gray-950`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-[#f4f0ea] text-black min-h-screen selection:bg-yellow-300 selection:text-black overflow-x-hidden`}
       >
-        <div 
-          className="bg-[url('/bg2.jpg')] bg-cover bg-center bg-fixed fixed inset-0 z-0 blur-sm opacity-50"
-        />
-        {children}
+        <div className="fixed inset-0 pointer-events-none z-0 neo-grid-pattern opacity-40" />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );

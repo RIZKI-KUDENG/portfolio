@@ -1,148 +1,61 @@
 "use client";
-import { LiquidGlass } from "@creativoma/liquid-glass";
-import Link from "next/link";
-import SectionWrapper from "./SectionWrapper";
-import { ExternalLink, Github } from "lucide-react";
 
-// Data Project Bahasa Inggris
-type Project = {
-  title: string;
-  desc: string;
-  link?: string;
-  repo?: string;
-  tags: string[];
-};
+import { projectsData } from "../data/projects";
+import { contentData } from "../data/translations";
+import ProjectCard from "./ProjectCard";
+import { ArrowUpRight, Github, FolderGit2 } from "lucide-react";
 
-const projects: Project[] = [
-  {
-    title: "Inspage (SaaS Platform)",
-    desc: "A production-ready Link-in-Bio platform featuring comprehensive Analytics, Drag-and-Drop customization, and High-Performance caching using Redis. Built for scalability.",
-    link: "https://inspage.vercel.app",
-    repo: "https://github.com/RIZKI-KUDENG/linkhub",
-    tags: ["Next.js 16", "Redis", "Prisma", "PostgreSQL"],
-  },
-  {
-    title: "QR Ordering & POS (Next.js)",
-    desc: "An end-to-end digital solution designed to streamline restaurant operations. Built with a Monorepo architecture, it empowers customers to order directly from their tables, synchronizes orders to the kitchen instantly, and simplifies transaction management.",
-    repo: "https://github.com/RIZKI-KUDENG/QR-ordering-POS",
-    tags: [
-      "Next.js 16",
-      "Zustand",
-      "Tailwind",
-      "Socket.io",
-      "Prisma",
-    ],
-  },
-  {
-    title: "QR Cloud POS (Laravel SaaS)",
-    desc: "A scalable Multi-tenant SaaS POS system for restaurant chains. Features include a self-ordering QR menu, real-time Kitchen Display System (KDS), and a robust Owner Admin Panel built with FilamentPHP.",
-    repo: "https://github.com/rizki-kudeng/qr-pos-laravel",
-    tags: ["Laravel 11", "FilamentPHP", "Livewire", "Alpine.js", "MySQL"],
-  },
-  {
-    title: "Job Finder",
-    desc: "Job search aggregator for Sukabumi region focused on performance and SEO, built with Next.js and TypeScript.",
-    link: "https://lokersukabumi-asik.vercel.app/",
-    tags: ["Next.js", "TypeScript", "SEO"],
-  },
-];
+interface ProjectsSectionProps {
+  bahasa: boolean;
+}
 
-const projectId: Project[] = [
-  {
-    title: "LinkHub (Platform SaaS)",
-    desc: "Platform Link-in-Bio skala produksi dengan fitur Analitik lengkap, kustomisasi Drag-and-Drop, dan caching performa tinggi menggunakan Redis.",
-    link: "https://inspage.vercel.app",
-    repo: "https://github.com/RIZKI-KUDENG/linkhub",
-    tags: ["Next.js 16", "Redis", "Prisma", "PostgreSQL"],
-  },
-  {
-    title: "QR Ordering & POS (Next.js)",
-    desc: "Solusi digital end-to-end untuk efisiensi operasional restoran. Dibangun dengan arsitektur Monorepo, aplikasi ini memungkinkan pelanggan memesan langsung dari meja dan menyinkronkan pesanan ke dapur secara instan.",
-    repo: "https://github.com/RIZKI-KUDENG/QR-ordering-POS",
-    tags: [
-      "Next.js 16",
-      "Zustand",
-      "Tailwind",
-      "Socket.io",
-      "Prisma",
-    ],
-  },
-  {
-    title: "QR Cloud POS (Laravel SaaS)",
-    desc: "Sistem POS SaaS Multi-tenant yang skalabel untuk jaringan restoran. Memiliki fitur menu QR self-ordering, Kitchen Display System (KDS) real-time, dan Panel Admin Pemilik yang canggih berbasis FilamentPHP.",
-    repo: "https://github.com/rizki-kudeng/qr-pos-laravel",
-    tags: ["Laravel 11", "FilamentPHP", "Livewire", "Alpine.js", "MySQL"],
-  },
-  {
-    title: "Pencari Pekerjaan",
-    desc: "Portal pencarian kerja untuk wilayah Sukabumi. Fokus pada kecepatan akses dan SEO menggunakan Next.js.",
-    link: "https://lokersukabumi-asik.vercel.app/",
-    tags: ["Next.js", "TypeScript", "SEO"],
-  },
-];
-
-export default function ProjectsSection({ bahasa }: { bahasa: boolean }) {
-  const displayedProject = bahasa ? projectId : projects;
+export default function ProjectsSection({ bahasa }: ProjectsSectionProps) {
+  const t = bahasa ? contentData.id.projects : contentData.en.projects;
 
   return (
-    <SectionWrapper title={bahasa ? "Proyek Unggulan" : "Featured Projects"}>
-      <div className="p-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {displayedProject.map((p, i) => (
-          <LiquidGlass
-            key={i}
-            backdropBlur={4}
-            tintColor="rgba(255, 255, 255, 0.15)"
-            className="flex flex-col h-full rounded-2xl p-6 border border-white/20 hover:border-white/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl text-left"
-            data-aos="fade-up"
-            data-aos-delay={i * 100}
+    <section id="work" className="py-20 md:py-28 border-b-2 border-black bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Section Header */}
+        <div className="mb-12 md:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-yellow-300 border-2 border-black font-mono font-black text-xs uppercase mb-3 shadow-[2px_2px_0px_0px_#000]">
+            <FolderGit2 className="w-3.5 h-3.5 stroke-[2.5]" />
+            <span>{t.eyebrow}</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-black text-black tracking-tight mb-4">
+            {t.title}
+          </h2>
+          <p className="text-neutral-700 text-base sm:text-lg max-w-2xl leading-relaxed font-medium">
+            {t.subtitle}
+          </p>
+        </div>
+
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
+          {projectsData.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              bahasa={bahasa}
+              featured={project.featured}
+            />
+          ))}
+        </div>
+
+        {/* GitHub Explorer Neo Brutalist Banner */}
+        <div className="mt-14 text-center">
+          <a
+            href="https://github.com/RIZKI-KUDENG"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="neo-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-yellow-300 text-black font-mono font-bold text-sm"
           >
-            {/* Project Title */}
-            <div className="flex justify-between items-start mb-3">
-              <h2 className="text-xl md:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600">
-                {p.title}
-              </h2>
-            </div>
-
-            {/* Description */}
-            <p className="mb-6 text-gray-700 text-sm leading-relaxed flex-grow">
-              {p.desc}
-            </p>
-
-            <div className="flex flex-wrap gap-2 mb-6">
-              {p.tags?.map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="px-2 py-1 text-[10px] font-semibold bg-white/40 rounded-md border border-white/30 text-gray-800"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Links */}
-            <div className="flex gap-4 mt-auto">
-              {p.link && (
-                <Link
-                  href={p.link}
-                  target="_blank"
-                  className="flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors"
-                >
-                  <ExternalLink />
-                </Link>
-              )}
-              {p.repo && (
-                <Link
-                  href={p.repo}
-                  target="_blank"
-                  className="flex items-center gap-1 text-sm font-semibold text-gray-700 hover:text-black transition-colors"
-                >
-                  <Github />
-                </Link>
-              )}
-            </div>
-          </LiquidGlass>
-        ))}
+            <Github className="w-5 h-5 stroke-[2.5]" />
+            <span>{t.moreOnGithub}</span>
+            <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+          </a>
+        </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }
