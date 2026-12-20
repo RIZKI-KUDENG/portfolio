@@ -151,6 +151,16 @@ A redesign is not permission to rewrite the application's architecture.
 
 ---
 
+## 5.3 Git Workflow
+
+This repository is a personal landing page, so changes go straight to `main`.
+
+* Commit and push directly to `main`. Do not open a feature branch or pull request unless the owner asks for one.
+* Run `npm run lint` and `npm run build` before pushing. Do not push if either fails.
+* Never force-push `main`. If the push is rejected, fetch and merge `origin/main` first.
+
+---
+
 # 6. Design Implementation Rules
 
 `DESIGN.md` is the source of truth for the visual redesign.
