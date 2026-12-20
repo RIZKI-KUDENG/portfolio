@@ -38,7 +38,15 @@ export default function ProjectsSection({ bahasa }: ProjectsSectionProps) {
         {/* Projects Grid with Magnetic Snap (Left & Right Entry) */}
         <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10" staggerDelay={0.12}>
           {projectsData.map((project, idx) => (
-            <StaggerItem key={project.id} variant={idx % 2 === 0 ? "left" : "right"}>
+            <StaggerItem
+              key={project.id}
+              variant={idx % 2 === 0 ? "left" : "right"}
+              className={
+                projectsData.length % 2 === 1 && idx === projectsData.length - 1
+                  ? "lg:col-span-2"
+                  : ""
+              }
+            >
               <ProjectCard
                 project={project}
                 bahasa={bahasa}

@@ -90,8 +90,8 @@ export const projectsData: Project[] = [
       id: "Proyek Pribadi / Otomasi & Tooling Agen AI",
     },
     desc: {
-      en: "Read-only collector for work WhatsApp groups. It runs WhatsApp Web in headless Chromium, records text from allowlisted groups, filters small talk, and exposes the data to AI agents through an MCP server.",
-      id: "Pengumpul pesan grup WhatsApp kerja yang hanya membaca. Menjalankan WhatsApp Web di Chromium headless, merekam teks dari grup yang diizinkan, menyaring basa-basi, lalu membuka datanya ke agen AI lewat MCP server.",
+      en: "Agent for work WhatsApp groups. It runs WhatsApp Web in headless Chromium, records text from allowlisted groups, answers helpdesk questions from a knowledge base, and exposes the data to AI agents through an MCP server.",
+      id: "Agen untuk grup WhatsApp kerja. Menjalankan WhatsApp Web di Chromium headless, merekam teks dari grup yang diizinkan, menjawab pertanyaan helpdesk dari basis pengetahuan, dan membuka datanya ke agen AI lewat MCP server.",
     },
     technicalHighlights: {
       en: [
