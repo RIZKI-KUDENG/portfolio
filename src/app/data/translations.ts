@@ -121,7 +121,7 @@ export const contentData: { en: Translations; id: Translations } = {
       name: "Rizki Kudeng",
       role: "Full Stack Developer",
       statement:
-        "I engineer dependable web applications, SaaS platforms, and real-time business systems that translate complex requirements into clean, scalable software.",
+        "I build and maintain production web systems, from port operations and PNBP billing to HR recruitment, plus tools that connect AI agents to day-to-day work.",
       viewWork: "View Selected Work",
       github: "GitHub Profile",
       contactMe: "Get in Touch",
@@ -184,7 +184,7 @@ export const contentData: { en: Translations; id: Translations } = {
     footer: {
       rights: "All rights reserved.",
       builtWith: "Engineered with Next.js 15, TypeScript & Tailwind CSS.",
-      lastUpdated: "Last updated: September 5, 2026",
+      lastUpdated: "Last updated: December 20, 2026",
     },
   },
   id: {
@@ -222,7 +222,7 @@ export const contentData: { en: Translations; id: Translations } = {
       name: "Rizki Kudeng",
       role: "Full Stack Developer",
       statement:
-        "Saya merancang aplikasi web handal, platform SaaS, dan sistem operasional real-time yang menerjemahkan kebutuhan bisnis menjadi software yang skalabel dan terstruktur.",
+        "Saya membangun dan merawat sistem web produksi, mulai dari operasional pelabuhan dan billing PNBP hingga rekrutmen HR, serta tool yang menghubungkan agen AI dengan pekerjaan sehari-hari.",
       viewWork: "Lihat Proyek Pilihan",
       github: "Profil GitHub",
       contactMe: "Hubungi Saya",
@@ -285,7 +285,7 @@ export const contentData: { en: Translations; id: Translations } = {
     footer: {
       rights: "Hak cipta dilindungi.",
       builtWith: "Dibangun dengan Next.js 15, TypeScript & Tailwind CSS.",
-      lastUpdated: "Terakhir diperbarui: 5 September 2026",
+      lastUpdated: "Terakhir diperbarui: 20 Desember 2026",
     },
   },
 };
